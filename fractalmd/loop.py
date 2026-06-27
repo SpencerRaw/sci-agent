@@ -128,13 +128,15 @@ Examples:
         sys.exit(1)
 
     # Build components
-    logger.info("Initializing components...")
+    logger.info(f"LLM: {cfg.llm.provider.value} / {cfg.llm.model}  (fallback: {cfg.llm.fallback_provider.value} / {cfg.llm.fallback_model})")
+    print(f"  LLM: {cfg.llm.provider.value}  model={cfg.llm.model}  fallback={cfg.llm.fallback_provider.value}/{cfg.llm.fallback_model}")
     llm = LLMClient(cfg.llm)
     sandbox = build_sandbox(cfg, args.backend)
     tools = ToolRegistry()
     register_all_tools(tools)
     kf = KnowledgeForest(cfg.knowledge_forest.get("db_path", "./knowledge_forest.db"))
     logger.info(f"Sandbox: {args.backend}, available={sandbox.is_available()}")
+    print(f"  Sandbox: {args.backend}, available={sandbox.is_available()}")
 
     # Build agents
     from fractalmd.agents.architect import ArchitectAgent

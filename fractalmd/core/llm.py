@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import logging
 from fractalmd.config import LLMConfig, LLMProvider
 from fractalmd.utils.retry import retry
+
+logger = logging.getLogger("fractalmd.llm")
 
 
 class LLMClient:
@@ -50,6 +53,7 @@ class LLMClient:
     def _call_api(self, messages: list[dict], extra: dict) -> str:
         """Route to the right provider and extract text."""
         provider = self.config.provider
+        logger.info(f"LLM call: provider={provider.value} model={self.config.model}")
         if provider == LLMProvider.ANTHROPIC:
             return self._call_anthropic(messages, extra)
         elif provider == LLMProvider.DEEPSEEK:
