@@ -8,16 +8,20 @@ from fractalmd.core.agent import BaseAgent
 from fractalmd.core.types import AgentInput, AgentResult
 from fractalmd.sandbox.backend import ExecutionBackend, ResourceQuota
 from fractalmd.prompts.system_prompts import PILOT_SYSTEM
-from fractalmd.prompts.md_docs import OPENMM_API_REFERENCE
+from fractalmd.prompts.md_docs import OPENMM_API_REFERENCE, ML_API_REFERENCE
 
 
-ERROR_CLASSIFICATION_PROMPT = """Classify this MD simulation error into one of these categories:
+ERROR_CLASSIFICATION_PROMPT = """Classify this code execution error into one of these categories:
 
-- syntax_error: Python syntax error, missing import, wrong API usage
-- topology_error: PDB parsing failure, force field mismatch, missing atom types
-- gpu_oom: CUDA out of memory, insufficient GPU memory
-- simulation_crash: NaN energies, constraint violations, PME grid errors, exploding forces
-- timeout: Simulation exceeded time limit
+- import_error: Missing Python package, ModuleNotFoundError, cannot import
+- shape_mismatch: Tensor dimension mismatch, broadcasting error
+- oom: CUDA out of memory, insufficient GPU/CPU memory
+- cuda_error: CUDA runtime error, device mismatch
+- convergence_error: Loss not decreasing, NaN loss, exploding gradients
+- numeric_instability: NaN or Inf in tensors, division by zero
+- syntax_error: Python syntax error, wrong API usage
+- simulation_crash: MD simulation error (NaN energies, constraint violations)
+- timeout: Execution exceeded time limit
 - unknown: Any other error
 
 Error traceback:
@@ -91,7 +95,7 @@ class PilotAgent(BaseAgent):
         prompt = self.build_prompt("pilot_code_gen",
             hypothesis=json.dumps(hypothesis, indent=2),
             system_config=json.dumps(system_config, indent=2),
-            md_api_docs=OPENMM_API_REFERENCE,
+            md_api_docs=OPENMM_API_REFERENCE + "\n" + ML_API_REFERENCE,
         )
         response = self.query(prompt, system=PILOT_SYSTEM)
         return self._extract_code(response)
@@ -140,18 +144,24 @@ class PilotAgent(BaseAgent):
         stderr_lower = stderr.lower()
 
         if "modulenotfounderror" in stderr_lower or "importerror" in stderr_lower:
-            return "syntax_error"
+            return "import_error"
         if "syntaxerror" in stderr_lower or "indentationerror" in stderr_lower:
             return "syntax_error"
-        if "could not find template" in stderr_lower or "no template found" in stderr_lower:
-            return "topology_error"
         if "out of memory" in stderr_lower or "cuda out of memory" in stderr_lower:
-            return "gpu_oom"
+            return "oom"
+        if "cuda" in stderr_lower and "error" in stderr_lower:
+            return "cuda_error"
+        if "shape" in stderr_lower and ("mismatch" in stderr_lower or "mat1" in stderr_lower or "mat2" in stderr_lower):
+            return "shape_mismatch"
+        if "nan" in stderr_lower and ("loss" in stderr_lower or "gradient" in stderr_lower or "tensor" in stderr_lower):
+            return "numeric_instability"
         if "nan" in stderr_lower and ("energy" in stderr_lower or "force" in stderr_lower):
             return "simulation_crash"
         if "particle coordinate is nan" in stderr_lower:
             return "simulation_crash"
         if "constraint" in stderr_lower and ("error" in stderr_lower or "violat" in stderr_lower):
+            return "simulation_crash"
+        if "could not find template" in stderr_lower or "no template found" in stderr_lower:
             return "simulation_crash"
         if "timed out" in stderr_lower or "timeout" in stderr_lower:
             return "timeout"

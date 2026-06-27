@@ -1,91 +1,144 @@
-"""Task definitions — predefined MD research tasks for the task queue."""
+"""Task definitions — AI-driven MD acceleration algorithm discovery.
+
+FractalMD's purpose: AI invents novel algorithms that accelerate molecular
+dynamics simulation beyond what humans have designed. The LLM (DeepSeek/GLM)
+is the algorithm designer — it proposes new neural architectures, training
+strategies, and sampling schemes, then tests them against baselines.
+"""
 
 TASK_DEFINITIONS: dict[str, dict] = {
-    "enhanced_sampling": {
-        "domain": "enhanced_sampling",
-        "name": "Enhanced Conformational Sampling",
+    "ml_force_field": {
+        "domain": "ml_force_field",
+        "name": "ML Force Field Architecture Design",
         "description": (
-            "Investigate methods to accelerate sampling of rare conformational transitions "
-            "in biomolecular systems. Compare standard MD with enhanced sampling methods "
-            "(metadynamics, replica exchange, umbrella sampling) in terms of convergence "
-            "speed, free energy accuracy, and computational efficiency."
+            "Design novel neural network architectures for molecular force fields "
+            "that outperform existing methods (NequIP, MACE, Allegro, TorchMD-Net) "
+            "in accuracy, data efficiency, or computational speed. Propose new "
+            "equivariant layers, attention mechanisms, message-passing schemes, "
+            "or training objectives. The goal is to invent better ML potentials, "
+            "not just apply existing ones."
         ),
         "example_hypotheses": [
-            "Well-tempered metadynamics with phi/psi CVs converges the alanine dipeptide "
-            "free energy surface 10x faster than unbiased MD",
-            "OPES (On-the-fly Probability Enhanced Sampling) achieves equivalent convergence "
-            "to metadynamics with fewer adjustable parameters",
-            "TICA-based CVs from short unbiased trajectories improve metadynamics convergence "
-            "compared to simple dihedral CVs",
+            "A multi-scale message-passing scheme that combines local atomic "
+            "embeddings with global attention over coarse-grained fragments "
+            "improves force prediction accuracy on flexible peptides by 15% "
+            "over NequIP with the same training budget",
+            "Self-supervised pre-training on unlabeled MD trajectories followed "
+            "by fine-tuning on QM energies reduces required DFT labels by 5x "
+            "while maintaining <1 kcal/mol/A force accuracy for alanine dipeptide",
+            "A hybrid physics-ML architecture that uses classical force field "
+            "terms as an inductive bias in the first layer, then learns "
+            "many-body corrections via an equivariant transformer, achieves "
+            "DFT accuracy at 10x the inference speed of pure ML potentials",
         ],
-        "methods": ["metadynamics", "OPES", "umbrella_sampling", "replica_exchange", "TICA"],
+        "methods": ["equivariant_gnn", "transformer", "message_passing",
+                    "attention", "self_supervised", "delta_learning",
+                    "multiscale", "hybrid_physics_ml"],
         "key_observables": [
-            "free_energy_surface", "convergence_time", "transition_rate",
-            "committor_probability", "autocorrelation_time",
+            "force_rmse", "energy_mae", "extrapolation_error",
+            "training_data_efficiency", "inference_latency",
+            "free_energy_correlation", "stability_under_md",
         ],
     },
-    "free_energy": {
-        "domain": "free_energy",
-        "name": "Free Energy Estimation",
+    "neural_sampler": {
+        "domain": "neural_sampler",
+        "name": "Neural Sampling & Generative Models for Conformations",
         "description": (
-            "Compute accurate free energy differences for biomolecular processes "
-            "(conformational changes, solvation, binding). Evaluate methods including "
-            "FEP, TI, MBAR, and umbrella sampling with WHAM."
+            "Invent neural network-based sampling methods that explore "
+            "biomolecular conformational space more efficiently than MD. "
+            "Design new Boltzmann generators, normalizing flows, diffusion "
+            "models, or flow matching approaches on SE(3). The target is "
+            "algorithms that can generate unbiased equilibrium ensembles "
+            "without running long MD trajectories."
         ),
         "example_hypotheses": [
-            "MBAR analysis of umbrella sampling windows yields more precise free energy "
-            "estimates than WHAM for the same computational cost",
-            "Alchemical free energy calculations with 12 lambda windows converge to within "
-            "0.5 kcal/mol of experimental binding free energies",
+            "A conditional flow matching model with SE(3) equivariant "
+            "vector fields, trained on short MD trajectories, generates "
+            "physically valid alanine dipeptide conformations with a "
+            "free energy surface within 0.3 kcal/mol RMSD of a 1 ms "
+            "reference, while requiring only 1% of the simulation time",
+            "A temperature-conditioned diffusion model over torsion angles "
+            "generates conformational ensembles at arbitrary temperatures "
+            "without re-running MD, enabling rapid free energy surface "
+            "scanning across 280-400K for mini-proteins",
+            "Combining a coarse normalizing flow for backbone coordinates "
+            "with a fine-grained diffusion model for side-chain rotamers "
+            "achieves 100x speedup over MD for protein loop ensemble generation",
         ],
-        "methods": ["FEP", "TI", "MBAR", "WHAM", "umbrella_sampling", "alchemical"],
+        "methods": ["flow_matching", "diffusion_model", "boltzmann_generator",
+                    "normalizing_flow", "se3_equivariant", "temperature_conditioned",
+                    "coarse_grained", "torsion_space"],
         "key_observables": [
-            "free_energy_difference", "convergence_vs_lambda", "hysteresis",
-            "overlap_matrix", "effective_sample_size",
+            "free_energy_rmse", "ensemble_divergence", "physical_validity_rate",
+            "sampling_speedup", "temperature_extrapolation",
+            "rare_event_coverage", "detailed_balance_violation",
         ],
     },
-    "force_field_learning": {
-        "domain": "force_field_learning",
-        "name": "Machine Learning Force Fields",
+    "adaptive_cv": {
+        "domain": "adaptive_cv",
+        "name": "Automatic Collective Variable Discovery",
         "description": (
-            "Develop and benchmark ML-based force fields (neural network potentials, "
-            "kernel methods) for MD simulation. Compare accuracy against classical "
-            "force fields and ab initio reference data."
+            "Design neural networks that automatically discover optimal "
+            "collective variables (reaction coordinates) from MD data. "
+            "Replace human intuition about 'phi/psi angles' with learned "
+            "representations that capture the true slow dynamical modes. "
+            "Applications: enhanced sampling, free energy estimation, "
+            "kinetic modeling."
         ),
         "example_hypotheses": [
-            "An equivariant GNN potential trained on 10k QM conformations of alanine dipeptide "
-            "reproduces the DFT free energy surface within 0.5 kcal/mol RMSD",
-            "Delta-learning from AMBER to DFT-level energies improves accuracy while requiring "
-            "10x less QM training data than direct DFT learning",
+            "A VAMPnet architecture with an information bottleneck penalty "
+            "discovers CVs that achieve 2x higher kinetic resolution than "
+            "hand-picked dihedral angles for alanine dipeptide, measured by "
+            "implied timescale convergence in the resulting MSM",
+            "A contrastive learning objective that separates metastable states "
+            "in embedding space, trained on short parallel MD runs, produces "
+            "CVs that generalize across temperatures without re-training, "
+            "enabling automated free energy surface exploration",
+            "A transformer-based CV encoder that ingests full protein graphs "
+            "and outputs a low-dimensional reaction coordinate, trained via "
+            "committor prediction, identifies transition states for villin "
+            "folding without any prior definition of folding coordinates",
         ],
-        "methods": ["neural_network_potential", "kernel_methods", "delta_learning",
-                     "equivariant_network", "active_learning"],
+        "methods": ["vampnet", "autoencoder", "contrastive_learning",
+                    "committor_prediction", "information_bottleneck",
+                    "graph_neural_network", "kinetic_variational"],
         "key_observables": [
-            "energy_rmse", "force_rmse", "free_energy_correlation",
-            "extrapolation_error", "training_efficiency",
+            "implied_timescales", "kinetic_resolution", "cv_generalization",
+            "transition_state_accuracy", "committor_correlation",
+            "enhanced_sampling_efficiency", "transferability",
         ],
     },
-    "conformational_clustering": {
-        "domain": "conformational_clustering",
-        "name": "Conformational Clustering & Kinetics",
+    "ml_enhanced": {
+        "domain": "ml_enhanced",
+        "name": "ML-Driven Enhanced Sampling Strategies",
         "description": (
-            "Identify metastable states and quantify transition kinetics from MD trajectories. "
-            "Apply Markov State Models (MSMs), dimensionality reduction (TICA, VAMP), "
-            "and clustering methods to characterize conformational dynamics."
+            "Invent new ways to combine machine learning potentials with "
+            "enhanced sampling methods. Design adaptive biasing strategies "
+            "that use learned CVs, reinforcement learning for bias deposition, "
+            "or multi-fidelity schemes that accelerate expensive DFT-level "
+            "sampling with cheap ML surrogate models."
         ),
         "example_hypotheses": [
-            "TICA dimensionality reduction with kinetic mapping identifies more kinetically "
-            "meaningful states than PCA for MSM construction",
-            "VAMP-based featurization of MD trajectories produces MSMs with higher timescale "
-            "convergence than manually selected features (dihedrals + distances)",
-            "Hierarchical clustering on RMSD distance matrix identifies functionally relevant "
-            "conformational substates not captured by dihedral-based clustering",
+            "A reinforcement learning agent that adaptively deposits "
+            "metadynamics Gaussians by maximizing exploration of uncharted "
+            "CV space achieves 3x faster FES convergence than fixed-schedule "
+            "well-tempered metadynamics on alanine dipeptide",
+            "A two-level sampling scheme using a cheap ML potential for "
+            "rapid exploration and periodic DFT single-point corrections "
+            "produces a free energy surface within 0.5 kcal/mol of full-DFT "
+            "metadynamics at 1/10th the computational cost",
+            "An uncertainty-aware neural network potential that signals "
+            "when to query DFT for new training data during an MD run "
+            "enables on-the-fly force field improvement that converges "
+            "the FES with no pre-existing QM training set",
         ],
-        "methods": ["MSM", "TICA", "VAMP", "kmeans", "hierarchical_clustering",
-                     "spectral_clustering", "HDX"],
+        "methods": ["reinforcement_learning", "multi_fidelity", "active_learning",
+                    "uncertainty_quantification", "adaptive_biasing",
+                    "ml_potential_driven", "on_the_fly_learning"],
         "key_observables": [
-            "implied_timescales", "stationary_distribution", "transition_matrix",
-            "cluster_populations", "mfpt", "chapman_kolmogorov_test",
+            "fes_convergence_rate", "computational_cost_vs_accuracy",
+            "exploration_efficiency", "dft_calls_saved",
+            "uncertainty_calibration", "extrapolation_safety",
         ],
     },
 }
