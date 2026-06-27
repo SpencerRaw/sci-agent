@@ -22,10 +22,31 @@ a concrete algorithmic innovation — a new architecture, a new training objecti
 a new way to combine existing components.
 
 ## Research Directions
-- **ml_force_field**: Design better neural network potentials (modify NequIP/MACE/Allegro)
-- **neural_sampler**: Invent neural sampling methods (flows, diffusion, Boltzmann generators)
-- **adaptive_cv**: Learn optimal collective variables automatically from data
-- **ml_enhanced**: Combine ML potentials with enhanced sampling in novel ways
+
+Three fundamentally different paths to accelerate MD with AI:
+
+### Path A: Learn the Energy (then simulate)
+- **ml_force_field**: Design better neural network potentials (modify NequIP/MACE/Allegro).
+  Learn E(x) → run MD with F = -∇E → sample.
+
+### Path B: Learn the Dynamics (skip forces)
+- **dynamics_predictor**: End-to-end learned MD propagators. Predict x(t+Δt) directly
+  from x(t), bypassing force calculation. Neural ODEs, symplectic networks,
+  learned integrators, SE(3)-equivariant propagators.
+
+### Path C: Learn the Distribution (skip dynamics entirely)
+- **conformational_distribution**: Direct density estimation of the equilibrium
+  Boltzmann distribution P(x) ∝ exp(-E(x)/kT). Boltzmann generators, normalizing
+  flows, diffusion models, energy-based models. Sample conformations instantly
+  without simulating any dynamics.
+
+### Hybrid Approaches
+- **neural_sampler**: Combine learned components with MD. Flow matching / diffusion
+  for conformational exploration, often combined with ML potentials.
+- **adaptive_cv**: Learn optimal collective variables automatically from MD data.
+  Replace human intuition about reaction coordinates.
+- **ml_enhanced**: Novel integration of ML potentials with enhanced sampling.
+  RL-driven bias deposition, multi-fidelity schemes, on-the-fly learning.
 
 ## Output Format (JSON)
 {

@@ -141,6 +141,81 @@ TASK_DEFINITIONS: dict[str, dict] = {
             "uncertainty_calibration", "extrapolation_safety",
         ],
     },
+    "dynamics_predictor": {
+        "domain": "dynamics_predictor",
+        "name": "End-to-End Learned MD Propagators",
+        "description": (
+            "Design neural networks that directly predict the next molecular "
+            "frame (atomic positions at t+Δt) from the current state, bypassing "
+            "force calculation entirely. This is fundamentally different from "
+            "learning a potential energy surface — the model learns the dynamics "
+            "operator itself. Approaches include: learned symplectic integrators, "
+            "graph neural ODEs, SE(3)-equivariant propagators, and neural "
+            "operators that map phase-space neighborhoods to future states."
+        ),
+        "example_hypotheses": [
+            "A learned symplectic propagator with SE(3)-equivariant graph "
+            "convolutions predicts alanine dipeptide trajectories at 10 fs "
+            "timesteps with the same accuracy as a 2 fs Verlet integrator, "
+            "achieving 5x wall-clock speedup while maintaining energy "
+            "drift < 0.5% over 100K steps",
+            "A neural ODE parameterized by an equivariant transformer, trained "
+            "on short MD trajectories, generates stable long-time dynamics for "
+            "alanine dipeptide that reproduce the reference free energy surface "
+            "within 0.3 kcal/mol RMSD — trained on 1 ns, tested on 100 ns",
+            "A frame-predicting denoising diffusion model that iteratively "
+            "refines a coarse guess of the next configuration, trained on "
+            "adjacent MD frames, outperforms single-shot GNN predictors in "
+            "long-horizon stability for mini-protein dynamics",
+        ],
+        "methods": ["neural_ode", "symplectic_network", "graph_propagator",
+                    "denoising_diffusion", "se3_equivariant", "neural_operator",
+                    "learned_integrator", "frame_prediction"],
+        "key_observables": [
+            "prediction_horizon", "energy_drift_over_time",
+            "fes_reproduction_rmse", "timestep_efficiency",
+            "long_term_stability", "lyapunov_exponent_agreement",
+        ],
+    },
+    "conformational_distribution": {
+        "domain": "conformational_distribution",
+        "name": "Direct Conformational Distribution Modeling",
+        "description": (
+            "Design generative models that directly learn the equilibrium "
+            "conformational distribution P(x) from MD or experimental data, "
+            "without simulating any dynamics. Sample from P(x) to get physically "
+            "valid conformations instantly. This is the most radical departure "
+            "from traditional MD — no forces, no integration, no timesteps. "
+            "Approaches: Boltzmann generators, normalizing flows on torsion "
+            "space, SE(3) diffusion models, energy-based models with Langevin "
+            "sampling, autoregressive models over internal coordinates."
+        ),
+        "example_hypotheses": [
+            "A conditional normalizing flow over internal coordinates (bond "
+            "lengths, angles, torsions) trained on 100K MD frames of alanine "
+            "dipeptide generates physically valid conformations with a free "
+            "energy surface within 0.2 kcal/mol RMSD of the reference — "
+            "a 1000x speedup over generating equivalent MD data",
+            "A denoising diffusion model on SE(3) that gradually refines "
+            "random atomic coordinates into valid protein loop conformations, "
+            "conditioned on the fixed scaffold, produces ensembles with better "
+            "coverage of rare states than 1 μs of MD simulation",
+            "An energy-based model with a trainable potential that directly "
+            "parameterizes the Boltzmann distribution P(x) ∝ exp(-E_θ(x)/kT), "
+            "trained via contrastive divergence on MD data, samples independent "
+            "conformations 1000x faster than MD while matching the equilibrium "
+            "distribution within statistical error",
+        ],
+        "methods": ["boltzmann_generator", "normalizing_flow", "diffusion_model",
+                    "energy_based_model", "score_based", "autoregressive",
+                    "se3_equivariant", "contrastive_divergence", "flow_matching"],
+        "key_observables": [
+            "distribution_divergence", "free_energy_rmse",
+            "physical_validity_rate", "sampling_speedup",
+            "rare_event_recall", "temperature_extrapolation",
+            "mode_coverage", "independent_samples_per_second",
+        ],
+    },
 }
 
 
