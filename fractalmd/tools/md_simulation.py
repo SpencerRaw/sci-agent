@@ -1,5 +1,7 @@
 """MD simulation tool wrappers — OpenMM system preparation and running."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Any
 

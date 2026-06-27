@@ -4,6 +4,8 @@ Executes MD simulation code on a remote GPU server via SSH/SFTP.
 Includes GPU monitoring via nvidia-smi.
 """
 
+from __future__ import annotations
+
 import logging
 import os
 import tempfile

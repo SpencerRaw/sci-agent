@@ -1,5 +1,7 @@
 """BaseAgent — shared interface that all research agents inherit."""
 
+from __future__ import annotations
+
 import json
 from abc import ABC, abstractmethod
 

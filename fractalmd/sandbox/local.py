@@ -1,5 +1,7 @@
 """Local execution backend — runs code via subprocess in a temp directory."""
 
+from __future__ import annotations
+
 import os
 import subprocess
 import tempfile

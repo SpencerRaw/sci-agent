@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "fractalmd"
 version = "0.1.0"
 description = "Fractal Science Track A: self-improving AI research agent for MD simulation"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = [
     "anthropic>=0.39.0",
     "openai>=1.50.0",
@@ -40,7 +40,7 @@ include = ["fractalmd*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py310"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

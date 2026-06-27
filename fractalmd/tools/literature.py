@@ -1,5 +1,7 @@
 """Literature search tool — Semantic Scholar, arXiv, and PubMed APIs."""
 
+from __future__ import annotations
+
 import json
 import os
 import sqlite3

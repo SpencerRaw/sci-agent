@@ -1,5 +1,7 @@
 """Resource quota enforcement utilities."""
 
+from __future__ import annotations
+
 from fractalmd.sandbox.backend import ResourceQuota
 
 

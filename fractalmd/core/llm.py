@@ -1,5 +1,7 @@
 """LLM client: unified interface over Anthropic, OpenAI, DeepSeek, and GLM APIs."""
 
+from __future__ import annotations
+
 import json
 from fractalmd.config import LLMConfig, LLMProvider
 from fractalmd.utils.retry import retry

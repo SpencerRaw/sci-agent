@@ -1,5 +1,7 @@
 """MD analysis tool wrappers — MDAnalysis and MDTraj for trajectory analysis."""
 
+from __future__ import annotations
+
 from pathlib import Path
 from typing import Any
 import json
